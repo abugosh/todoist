@@ -12,9 +12,11 @@ var (
 )
 
 const (
-	RFC3339Date                 = "2006-01-02"
-	RFC3339DateTime             = "2006-01-02T15:04:05"
-	RFC3339DateTimeWithTimeZone = "2006-01-02T15:04:05Z07:00"
+	RFC3339Date                        = "2006-01-02"
+	RFC3339DateTime                    = "2006-01-02T15:04:05"
+	RFC3339DateTimeWithTimeZone        = "2006-01-02T15:04:05Z07:00"
+	RFC3339DateTimeWithMicroseconds    = "2006-01-02T15:04:05.000000Z07:00"
+	RFC3339DateTimeWithMicrosecondsUTC = "2006-01-02T15:04:05.000000Z"
 )
 
 type Due struct {
@@ -67,7 +69,7 @@ type Item struct {
 	BrotherItem    *Item       `json:"-"`
 	AllDay         bool        `json:"all_day"`
 	AssignedByUID  string      `json:"assigned_by_uid"`
-	Checked        bool        `json:"checked"`
+	IsCompleted    bool        `json:"is_completed"`
 	Collapsed      bool        `json:"collapsed"`
 	DateAdded      string      `json:"added_at"`
 	DateLang       string      `json:"date_lang"`
@@ -75,7 +77,7 @@ type Item struct {
 	DayOrder       int         `json:"day_order"`
 	Due            *Due        `json:"due"`
 	HasMoreNotes   bool        `json:"has_more_notes"`
-	IsArchived     int         `json:"is_archived"`
+	IsArchived     bool        `json:"is_archived"`
 	IsDeleted      bool        `json:"is_deleted"`
 	ItemOrder      int         `json:"item_order"`
 	LabelNames     []string    `json:"labels"`
@@ -101,9 +103,15 @@ func (item Item) DateTime() time.Time {
 	} else {
 		date = item.Due.Date
 	}
-	//2020-03-03T14:00:00
-	//2020-01-17T23:00:00Z
-	t, err := time.ParseInLocation(RFC3339DateTimeWithTimeZone, date, time.Local)
+	// Try various date formats in order of specificity
+	// API v1 may return microseconds: 2024-01-15T14:00:00.000000Z
+	t, err := time.ParseInLocation(RFC3339DateTimeWithMicroseconds, date, time.Local)
+	if err != nil {
+		t, err = time.ParseInLocation(RFC3339DateTimeWithMicrosecondsUTC, date, time.Local)
+	}
+	if err != nil {
+		t, err = time.ParseInLocation(RFC3339DateTimeWithTimeZone, date, time.Local)
+	}
 	if err != nil {
 		t, err = time.ParseInLocation(RFC3339DateTime, date, time.Local)
 	}
@@ -243,7 +251,7 @@ func (c *Client) UpdateItem(ctx context.Context, item Item) error {
 func (c *Client) CloseItem(ctx context.Context, ids []string) error {
 	var commands Commands
 	for _, id := range ids {
-		command := NewCommand("item_close", map[string]interface{}{"id": id})
+		command := NewCommand("item_complete", map[string]interface{}{"id": id})
 		commands = append(commands, command)
 	}
 	return c.ExecCommands(ctx, commands)

@@ -29,11 +29,17 @@ func ReadCache(filename string, s *todoist.Store) error {
 	if err != nil {
 		return CommandFailed
 	}
+	// Check cache version - if mismatch, force a fresh sync
+	if s.CacheVersion != todoist.CacheVersion {
+		return CommandFailed
+	}
 	s.ConstructItemTree()
 	return nil
 }
 
 func WriteCache(filename string, s *todoist.Store) error {
+	// Set the cache version before writing
+	s.CacheVersion = todoist.CacheVersion
 	buf, err := json.MarshalIndent(s, "", "  ")
 	if err != nil {
 		return CommandFailed

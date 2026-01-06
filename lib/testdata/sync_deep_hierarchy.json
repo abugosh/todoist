@@ -31,7 +31,7 @@
       "is_deleted": false,
       "item_order": 0,
       "view_style": "list",
-      "shared": false
+      "is_shared": false
     },
     {
       "id": "proj_l1",
@@ -44,7 +44,7 @@
       "is_deleted": false,
       "item_order": 1,
       "view_style": "list",
-      "shared": false
+      "is_shared": false
     },
     {
       "id": "proj_l2",
@@ -57,7 +57,7 @@
       "is_deleted": false,
       "item_order": 0,
       "view_style": "list",
-      "shared": false
+      "is_shared": false
     },
     {
       "id": "proj_l3",
@@ -70,7 +70,7 @@
       "is_deleted": false,
       "item_order": 0,
       "view_style": "list",
-      "shared": false
+      "is_shared": false
     },
     {
       "id": "proj_l1_sibling",
@@ -83,7 +83,7 @@
       "is_deleted": false,
       "item_order": 2,
       "view_style": "list",
-      "shared": false
+      "is_shared": false
     }
   ],
   "labels": [
@@ -100,7 +100,7 @@
       "priority": 4,
       "labels": [],
       "due": null,
-      "checked": false,
+      "is_completed": false,
       "is_deleted": false,
       "added_at": "2024-01-01T10:00:00Z",
       "collapsed": false,
@@ -115,7 +115,7 @@
       "priority": 3,
       "labels": [],
       "due": null,
-      "checked": false,
+      "is_completed": false,
       "is_deleted": false,
       "added_at": "2024-01-01T11:00:00Z",
       "collapsed": false,
@@ -130,7 +130,7 @@
       "priority": 2,
       "labels": [],
       "due": null,
-      "checked": false,
+      "is_completed": false,
       "is_deleted": false,
       "added_at": "2024-01-01T12:00:00Z",
       "collapsed": false,
@@ -145,7 +145,7 @@
       "priority": 1,
       "labels": ["test-label"],
       "due": null,
-      "checked": false,
+      "is_completed": false,
       "is_deleted": false,
       "added_at": "2024-01-01T13:00:00Z",
       "collapsed": false,
@@ -160,7 +160,7 @@
       "priority": 4,
       "labels": [],
       "due": null,
-      "checked": false,
+      "is_completed": false,
       "is_deleted": false,
       "added_at": "2024-01-01T14:00:00Z",
       "collapsed": false,

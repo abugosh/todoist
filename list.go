@@ -60,7 +60,7 @@ func List(c *cli.Context) error {
 		if err != nil {
 			return
 		}
-		if !r || item.Checked {
+		if !r || item.IsCompleted {
 			return
 		}
 		itemList = append(itemList, []string{

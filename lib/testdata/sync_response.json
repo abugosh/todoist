@@ -31,7 +31,7 @@
       "is_deleted": false,
       "item_order": 0,
       "view_style": "list",
-      "shared": false
+      "is_shared": false
     },
     {
       "id": "proj2",
@@ -44,7 +44,7 @@
       "is_deleted": false,
       "item_order": 1,
       "view_style": "list",
-      "shared": false
+      "is_shared": false
     },
     {
       "id": "proj3",
@@ -57,7 +57,7 @@
       "is_deleted": false,
       "item_order": 0,
       "view_style": "list",
-      "shared": false
+      "is_shared": false
     }
   ],
   "labels": [
@@ -84,7 +84,7 @@
         "lang": "en",
         "is_recurring": false
       },
-      "checked": false,
+      "is_completed": false,
       "is_deleted": false,
       "added_at": "2024-01-01T10:00:00Z",
       "collapsed": false,
@@ -99,7 +99,7 @@
       "priority": 3,
       "labels": [],
       "due": null,
-      "checked": false,
+      "is_completed": false,
       "is_deleted": false,
       "added_at": "2024-01-01T11:00:00Z",
       "collapsed": false,
@@ -120,7 +120,7 @@
         "lang": "en",
         "is_recurring": false
       },
-      "checked": false,
+      "is_completed": false,
       "is_deleted": false,
       "added_at": "2024-01-01T12:00:00Z",
       "collapsed": false,
@@ -135,7 +135,7 @@
       "priority": 1,
       "labels": ["urgent", "next-action"],
       "due": null,
-      "checked": false,
+      "is_completed": false,
       "is_deleted": false,
       "added_at": "2024-01-02T10:00:00Z",
       "collapsed": false,

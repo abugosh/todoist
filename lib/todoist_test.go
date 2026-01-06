@@ -153,7 +153,7 @@ func TestClient_ExecCommands_BatchMultiple(t *testing.T) {
 	commands := Commands{
 		NewCommand("item_add", map[string]interface{}{"content": "Task 1"}),
 		NewCommand("item_add", map[string]interface{}{"content": "Task 2"}),
-		NewCommand("item_close", map[string]interface{}{"id": "123"}),
+		NewCommand("item_complete", map[string]interface{}{"id": "123"}),
 	}
 
 	err := client.ExecCommands(context.Background(), commands)
@@ -314,7 +314,7 @@ func TestClient_CloseItem_Single(t *testing.T) {
 		err = json.Unmarshal([]byte(commandsJSON), &commands)
 		assert.NoError(t, err)
 		assert.Len(t, commands, 1)
-		assert.Equal(t, "item_close", commands[0]["type"])
+		assert.Equal(t, "item_complete", commands[0]["type"])
 
 		args := commands[0]["args"].(map[string]interface{})
 		assert.Equal(t, "item123", args["id"])
@@ -343,7 +343,7 @@ func TestClient_CloseItem_Multiple(t *testing.T) {
 		assert.Len(t, commands, 3)
 
 		for _, cmd := range commands {
-			assert.Equal(t, "item_close", cmd["type"])
+			assert.Equal(t, "item_complete", cmd["type"])
 		}
 
 		w.WriteHeader(http.StatusOK)

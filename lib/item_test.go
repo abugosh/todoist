@@ -260,7 +260,7 @@ func TestItem_UnmarshalJSON(t *testing.T) {
 			"lang": "en",
 			"is_recurring": false
 		},
-		"checked": false,
+		"is_completed": false,
 		"is_deleted": false,
 		"added_at": "2024-01-01T10:00:00Z",
 		"collapsed": false,
@@ -280,7 +280,7 @@ func TestItem_UnmarshalJSON(t *testing.T) {
 	assert.Len(t, item.LabelNames, 2)
 	assert.NotNil(t, item.Due)
 	assert.Equal(t, "2024-01-15", item.Due.Date)
-	assert.False(t, item.Checked)
+	assert.False(t, item.IsCompleted)
 	assert.True(t, item.AllDay)
 }
 

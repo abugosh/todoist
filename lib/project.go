@@ -17,7 +17,7 @@ type Project struct {
 	IsDeleted      bool     `json:"is_deleted"`
 	ItemOrder      int      `json:"item_order"`
 	Name           string   `json:"name"`
-	Shared         bool     `json:"shared"`
+	IsShared       bool     `json:"is_shared"`
 	ChildProject   *Project `json:"-"`
 	BrotherProject *Project `json:"-"`
 	ViewStyle      string   `json:"view_style"`

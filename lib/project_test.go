@@ -228,7 +228,7 @@ func TestProject_UnmarshalJSON(t *testing.T) {
 		"is_deleted": false,
 		"item_order": 5,
 		"view_style": "list",
-		"shared": true
+		"is_shared": true
 	}`
 
 	var project Project
@@ -242,7 +242,7 @@ func TestProject_UnmarshalJSON(t *testing.T) {
 	assert.Equal(t, "blue", project.Color)
 	assert.Equal(t, 5, project.ItemOrder)
 	assert.Equal(t, "list", project.ViewStyle)
-	assert.True(t, project.Shared)
+	assert.True(t, project.IsShared)
 }
 
 func TestProject_UnmarshalJSON_WithParentID(t *testing.T) {
