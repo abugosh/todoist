@@ -1,11 +1,14 @@
 package todoist
 
+import "time"
+
 // CacheVersion should be incremented when the data model changes
 // to force a fresh sync and invalidate old cache files
 const CacheVersion = "v1"
 
 type Store struct {
-	CacheVersion string `json:"cache_version"`
+	CacheVersion  string    `json:"cache_version"`
+	SyncTimestamp time.Time `json:"sync_timestamp,omitempty"`
 	CollaboratorStates []interface{} `json:"collaborator_states"`
 	Collaborators      []interface{} `json:"collaborators"`
 	DayOrders          interface{}   `json:"day_orders"`

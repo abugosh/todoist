@@ -101,6 +101,16 @@ func main() {
 		Name:  "parent",
 		Usage: "parent task id (or prefix)",
 	}
+	sinceFlag := cli.StringFlag{
+		Name:    "since",
+		Aliases: []string{"s"},
+		Usage:   "start date for completed tasks (RFC3339 format, e.g., 2024-01-01T00:00:00Z)",
+	}
+	untilFlag := cli.StringFlag{
+		Name:    "until",
+		Aliases: []string{"u"},
+		Usage:   "end date for completed tasks (RFC3339 format, e.g., 2024-01-31T23:59:59Z)",
+	}
 
 	app.Flags = []cli.Flag{
 		&cli.BoolFlag{
@@ -257,6 +267,8 @@ func main() {
 			Action:  CompletedList,
 			Flags: []cli.Flag{
 				&filterFlag,
+				&sinceFlag,
+				&untilFlag,
 			},
 			ArgsUsage: " ",
 		},

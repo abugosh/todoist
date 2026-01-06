@@ -22,10 +22,19 @@ func CompletedList(c *cli.Context) error {
 
 	var completed todoist.Completed
 
-	// API v1 requires date range - default to last 30 days
+	// API v1 requires date range - use flags or default to last 30 days
 	now := time.Now().UTC()
-	until := now.Format(time.RFC3339)
-	since := now.AddDate(0, 0, -30).Format(time.RFC3339)
+	var until, since string
+	if c.String("until") != "" {
+		until = c.String("until")
+	} else {
+		until = now.Format(time.RFC3339)
+	}
+	if c.String("since") != "" {
+		since = c.String("since")
+	} else {
+		since = now.AddDate(0, 0, -30).Format(time.RFC3339)
+	}
 
 	if err := client.CompletedAll(context.Background(), since, until, &completed); err != nil {
 		return err
