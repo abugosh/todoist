@@ -69,7 +69,7 @@ type Item struct {
 	BrotherItem    *Item       `json:"-"`
 	AllDay         bool        `json:"all_day"`
 	AssignedByUID  string      `json:"assigned_by_uid"`
-	IsCompleted    bool        `json:"is_completed"`
+	Checked        bool        `json:"checked"`
 	Collapsed      bool        `json:"collapsed"`
 	DateAdded      string      `json:"added_at"`
 	DateLang       string      `json:"date_lang"`
@@ -251,7 +251,7 @@ func (c *Client) UpdateItem(ctx context.Context, item Item) error {
 func (c *Client) CloseItem(ctx context.Context, ids []string) error {
 	var commands Commands
 	for _, id := range ids {
-		command := NewCommand("item_complete", map[string]interface{}{"id": id})
+		command := NewCommand("item_close", map[string]interface{}{"id": id})
 		commands = append(commands, command)
 	}
 	return c.ExecCommands(ctx, commands)

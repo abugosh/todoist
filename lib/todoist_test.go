@@ -314,7 +314,7 @@ func TestClient_CloseItem_Single(t *testing.T) {
 		err = json.Unmarshal([]byte(commandsJSON), &commands)
 		assert.NoError(t, err)
 		assert.Len(t, commands, 1)
-		assert.Equal(t, "item_complete", commands[0]["type"])
+		assert.Equal(t, "item_close", commands[0]["type"])
 
 		args := commands[0]["args"].(map[string]interface{})
 		assert.Equal(t, "item123", args["id"])
@@ -343,7 +343,7 @@ func TestClient_CloseItem_Multiple(t *testing.T) {
 		assert.Len(t, commands, 3)
 
 		for _, cmd := range commands {
-			assert.Equal(t, "item_complete", cmd["type"])
+			assert.Equal(t, "item_close", cmd["type"])
 		}
 
 		w.WriteHeader(http.StatusOK)

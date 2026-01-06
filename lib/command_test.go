@@ -33,8 +33,8 @@ func TestNewCommand_SetsType(t *testing.T) {
 	cmd2 := NewCommand("item_update", map[string]interface{}{"id": "123"})
 	assert.Equal(t, "item_update", cmd2.Type)
 
-	cmd3 := NewCommand("item_complete", map[string]interface{}{"id": "123"})
-	assert.Equal(t, "item_complete", cmd3.Type)
+	cmd3 := NewCommand("item_close", map[string]interface{}{"id": "123"})
+	assert.Equal(t, "item_close", cmd3.Type)
 }
 
 func TestNewCommand_SetsArgs(t *testing.T) {
@@ -109,7 +109,7 @@ func TestCommands_UrlValues_SingleCommand(t *testing.T) {
 func TestCommands_UrlValues_MultipleCommands(t *testing.T) {
 	commands := Commands{
 		Command{UUID: "uuid1", TempID: "tempid1", Type: "item_add", Args: map[string]interface{}{}},
-		Command{UUID: "uuid2", TempID: "tempid2", Type: "item_complete", Args: map[string]interface{}{}},
+		Command{UUID: "uuid2", TempID: "tempid2", Type: "item_close", Args: map[string]interface{}{}},
 		Command{UUID: "uuid3", TempID: "tempid3", Type: "item_delete", Args: map[string]interface{}{}},
 	}
 
