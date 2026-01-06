@@ -1,0 +1,6 @@
+{
+  "error": "Invalid token",
+  "error_code": 401,
+  "error_tag": "AUTH_INVALID_TOKEN",
+  "http_code": 401
+}

@@ -1,0 +1,38 @@
+{
+  "sync_token": "empty_sync_token",
+  "full_sync": true,
+  "user": {
+    "id": "user123",
+    "email": "test@example.com",
+    "full_name": "Test User",
+    "inbox_project_id": "inbox1",
+    "karma": 0,
+    "karma_trend": "up",
+    "date_format": 0,
+    "time_format": 0,
+    "start_day": 1,
+    "tz_info": {
+      "timezone": "UTC",
+      "gmt_string": "+00:00",
+      "hours": 0,
+      "minutes": 0,
+      "is_dst": 0
+    }
+  },
+  "projects": [],
+  "labels": [],
+  "sections": [],
+  "items": [],
+  "filters": [],
+  "notes": [],
+  "reminders": [],
+  "collaborators": [],
+  "collaborator_states": [],
+  "live_notifications": [],
+  "live_notifications_last_read_id": "",
+  "locations": [],
+  "project_notes": [],
+  "day_orders": {},
+  "day_orders_timestamp": "",
+  "temp_id_mapping": {}
+}

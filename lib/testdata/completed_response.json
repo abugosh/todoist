@@ -1,0 +1,41 @@
+{
+  "items": [
+    {
+      "id": "completed1",
+      "task_id": "task123",
+      "content": "Completed task 1",
+      "project_id": "proj1",
+      "user_id": "user123",
+      "completed_at": "2024-01-10T15:30:00Z",
+      "meta_data": null
+    },
+    {
+      "id": "completed2",
+      "task_id": "task456",
+      "content": "Completed task 2",
+      "project_id": "proj1",
+      "user_id": "user123",
+      "completed_at": "2024-01-09T10:00:00Z",
+      "meta_data": null
+    },
+    {
+      "id": "completed3",
+      "task_id": "task789",
+      "content": "Completed task in Work project",
+      "project_id": "proj2",
+      "user_id": "user123",
+      "completed_at": "2024-01-08T08:00:00Z",
+      "meta_data": null
+    }
+  ],
+  "projects": {
+    "proj1": {
+      "id": "proj1",
+      "name": "Inbox"
+    },
+    "proj2": {
+      "id": "proj2",
+      "name": "Work"
+    }
+  }
+}

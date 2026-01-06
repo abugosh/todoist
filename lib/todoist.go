@@ -21,8 +21,9 @@ type Config struct {
 
 type Client struct {
 	http.Client
-	config *Config
-	Store  *Store
+	config  *Config
+	Store   *Store
+	BaseURL string // Override for testing; if empty, uses Server constant
 }
 
 func NewClient(config *Config) *Client {
@@ -40,7 +41,11 @@ func (c *Client) Log(format string, v ...interface{}) {
 
 func (c *Client) doApi(ctx context.Context, method string, uri string, params url.Values, res interface{}) error {
 	c.Log("doAPi: called")
-	u, err := url.Parse(Server)
+	baseURL := Server
+	if c.BaseURL != "" {
+		baseURL = c.BaseURL
+	}
+	u, err := url.Parse(baseURL)
 	if err != nil {
 		return err
 	}
@@ -77,7 +82,7 @@ func (c *Client) doApi(ctx context.Context, method string, uri string, params ur
 	c.Log("response: %#v", resp)
 
 	if resp.StatusCode != http.StatusOK {
-		c.Log(ParseAPIError("bad request", resp).Error())
+		c.Log("%s", ParseAPIError("bad request", resp).Error())
 		return ParseAPIError("bad request", resp)
 	} else if res == nil {
 		return nil
