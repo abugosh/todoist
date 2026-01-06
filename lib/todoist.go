@@ -120,7 +120,7 @@ func (c *Client) QuickCommand(ctx context.Context, text string) error {
 		"text": {text},
 	}
 
-	return c.doApi(ctx, http.MethodPost, "quick/add", values, &r)
+	return c.doApi(ctx, http.MethodPost, "tasks/quick", values, &r)
 }
 
 func (c *Client) Sync(ctx context.Context) error {

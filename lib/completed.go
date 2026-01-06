@@ -12,5 +12,5 @@ type Completed struct {
 }
 
 func (c *Client) CompletedAll(ctx context.Context, r *Completed) error {
-	return c.doApi(ctx, http.MethodPost, "completed/get_all", url.Values{}, &r)
+	return c.doApi(ctx, http.MethodPost, "tasks/completed/by_completion_date", url.Values{}, &r)
 }

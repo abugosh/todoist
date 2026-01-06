@@ -15,7 +15,7 @@ func TestClient_CompletedAll_Success(t *testing.T) {
 
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		assert.Equal(t, http.MethodPost, r.Method)
-		assert.Equal(t, "/completed/get_all", r.URL.Path)
+		assert.Equal(t, "/tasks/completed/by_completion_date", r.URL.Path)
 		assert.Equal(t, "Bearer test_token", r.Header.Get("Authorization"))
 
 		w.WriteHeader(http.StatusOK)

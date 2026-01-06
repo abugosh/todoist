@@ -175,7 +175,7 @@ func TestClient_ExecCommands_ErrorResponse(t *testing.T) {
 func TestClient_QuickCommand_Success(t *testing.T) {
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		assert.Equal(t, http.MethodPost, r.Method)
-		assert.Equal(t, "/quick/add", r.URL.Path)
+		assert.Equal(t, "/tasks/quick", r.URL.Path)
 
 		err := r.ParseForm()
 		assert.NoError(t, err)
