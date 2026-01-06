@@ -296,6 +296,39 @@ func TestClient_AddItem(t *testing.T) {
 	assert.NoError(t, err)
 }
 
+func TestClient_AddItem_WithParent(t *testing.T) {
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		err := r.ParseForm()
+		assert.NoError(t, err)
+
+		commandsJSON := r.PostForm.Get("commands")
+		var commands []map[string]interface{}
+		err = json.Unmarshal([]byte(commandsJSON), &commands)
+		assert.NoError(t, err)
+		assert.Len(t, commands, 1)
+		assert.Equal(t, "item_add", commands[0]["type"])
+
+		args := commands[0]["args"].(map[string]interface{})
+		assert.Equal(t, "Child task", args["content"])
+		assert.Equal(t, "parent123", args["parent_id"])
+
+		w.WriteHeader(http.StatusOK)
+		w.Write([]byte(`{"sync_token": "token"}`))
+	}))
+	defer server.Close()
+
+	client := NewClient(&Config{AccessToken: "test_token"}, WithBaseURL(server.URL))
+
+	parentID := "parent123"
+	item := Item{
+		BaseItem:     BaseItem{Content: "Child task"},
+		HaveParentID: HaveParentID{ParentID: &parentID},
+	}
+
+	err := client.AddItem(context.Background(), item)
+	assert.NoError(t, err)
+}
+
 func TestClient_CloseItem_Single(t *testing.T) {
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		err := r.ParseForm()

@@ -133,6 +133,21 @@ func TestItem_AddParam_MinimalFields(t *testing.T) {
 	assert.Equal(t, false, param["auto_reminder"])
 }
 
+func TestItem_AddParam_WithParentID(t *testing.T) {
+	parentID := "parent123"
+	item := Item{
+		BaseItem: BaseItem{
+			Content: "Child task",
+		},
+		HaveParentID: HaveParentID{ParentID: &parentID},
+	}
+
+	param := item.AddParam().(map[string]interface{})
+
+	assert.Equal(t, "Child task", param["content"])
+	assert.Equal(t, "parent123", param["parent_id"])
+}
+
 func TestItem_UpdateParam_WithID(t *testing.T) {
 	item := Item{
 		BaseItem: BaseItem{
