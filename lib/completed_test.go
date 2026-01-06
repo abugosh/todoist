@@ -14,9 +14,11 @@ func TestClient_CompletedAll_Success(t *testing.T) {
 	fixture := loadFixture(t, "completed_response.json")
 
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		assert.Equal(t, http.MethodPost, r.Method)
+		assert.Equal(t, http.MethodGet, r.Method)
 		assert.Equal(t, "/tasks/completed/by_completion_date", r.URL.Path)
 		assert.Equal(t, "Bearer test_token", r.Header.Get("Authorization"))
+		assert.NotEmpty(t, r.URL.Query().Get("since"))
+		assert.NotEmpty(t, r.URL.Query().Get("until"))
 
 		w.WriteHeader(http.StatusOK)
 		w.Write(fixture)
@@ -26,7 +28,7 @@ func TestClient_CompletedAll_Success(t *testing.T) {
 	client := NewClient(&Config{AccessToken: "test_token"}, WithBaseURL(server.URL))
 
 	var completed Completed
-	err := client.CompletedAll(context.Background(), &completed)
+	err := client.CompletedAll(context.Background(), "2024-01-01T00:00:00Z", "2024-01-31T23:59:59Z", &completed)
 
 	assert.NoError(t, err)
 	assert.Len(t, completed.Items, 3)
@@ -44,7 +46,7 @@ func TestClient_CompletedAll_EmptyResponse(t *testing.T) {
 	client := NewClient(&Config{AccessToken: "test_token"}, WithBaseURL(server.URL))
 
 	var completed Completed
-	err := client.CompletedAll(context.Background(), &completed)
+	err := client.CompletedAll(context.Background(), "2024-01-01T00:00:00Z", "2024-01-31T23:59:59Z", &completed)
 
 	assert.NoError(t, err)
 	assert.Len(t, completed.Items, 0)
@@ -60,7 +62,7 @@ func TestClient_CompletedAll_ErrorResponse(t *testing.T) {
 	client := NewClient(&Config{AccessToken: "bad_token"}, WithBaseURL(server.URL))
 
 	var completed Completed
-	err := client.CompletedAll(context.Background(), &completed)
+	err := client.CompletedAll(context.Background(), "2024-01-01T00:00:00Z", "2024-01-31T23:59:59Z", &completed)
 
 	assert.Error(t, err)
 }

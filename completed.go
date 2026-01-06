@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"time"
 
 	todoist "github.com/sachaos/todoist/lib"
 
@@ -21,7 +22,12 @@ func CompletedList(c *cli.Context) error {
 
 	var completed todoist.Completed
 
-	if err := client.CompletedAll(context.Background(), &completed); err != nil {
+	// API v1 requires date range - default to last 30 days
+	now := time.Now().UTC()
+	until := now.Format(time.RFC3339)
+	since := now.AddDate(0, 0, -30).Format(time.RFC3339)
+
+	if err := client.CompletedAll(context.Background(), since, until, &completed); err != nil {
 		return err
 	}
 
