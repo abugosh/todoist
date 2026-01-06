@@ -153,45 +153,61 @@ func (s *Store) ConstructItemTree() {
 		s.SectionMap[section.ID] = &s.Sections[i]
 	}
 
-	for _, item := range s.Items {
-		if item.ParentID == nil {
-			s.RootItem = &item
-			break
-		}
-	}
-
-	for _, project := range s.Projects {
-		if project.ParentID == nil {
-			s.RootProject = &project
-			break
-		}
-	}
-
+	// Find root item (first item with no parent)
+	s.RootItem = nil
 	for i := range s.Items {
-		if s.Items[i].ID == s.RootItem.ID {
-			continue
-		}
-
 		if s.Items[i].ParentID == nil {
-			addToBrotherItem(s.RootItem, &s.Items[i])
-			continue
+			s.RootItem = &s.Items[i]
+			break
 		}
-		id, _ := s.Items[i].GetParentID()
-		parent := s.FindItem(id)
-		addToChildItem(parent, &s.Items[i])
 	}
 
+	// Find root project (first project with no parent)
+	s.RootProject = nil
 	for i := range s.Projects {
-		if s.Projects[i].ID == s.RootProject.ID {
-			continue
-		}
-
 		if s.Projects[i].ParentID == nil {
-			addToBrotherProject(s.RootProject, &s.Projects[i])
-			continue
+			s.RootProject = &s.Projects[i]
+			break
 		}
-		id, _ := s.Projects[i].GetParentID()
-		parent := s.FindProject(id)
-		addToChildProject(parent, &s.Projects[i])
+	}
+
+	// Build item tree if we have a root item
+	if s.RootItem != nil {
+		for i := range s.Items {
+			if s.Items[i].ID == s.RootItem.ID {
+				continue
+			}
+
+			if s.Items[i].ParentID == nil {
+				addToBrotherItem(s.RootItem, &s.Items[i])
+				continue
+			}
+			id, _ := s.Items[i].GetParentID()
+			parent := s.FindItem(id)
+			if parent != nil {
+				addToChildItem(parent, &s.Items[i])
+			}
+			// Skip orphaned items with missing parents
+		}
+	}
+
+	// Build project tree if we have a root project
+	if s.RootProject != nil {
+		for i := range s.Projects {
+			if s.Projects[i].ID == s.RootProject.ID {
+				continue
+			}
+
+			if s.Projects[i].ParentID == nil {
+				addToBrotherProject(s.RootProject, &s.Projects[i])
+				continue
+			}
+			id, _ := s.Projects[i].GetParentID()
+			parent := s.FindProject(id)
+			if parent != nil {
+				addToChildProject(parent, &s.Projects[i])
+			}
+			// Skip orphaned projects with missing parents
+		}
 	}
 }

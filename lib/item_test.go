@@ -14,7 +14,8 @@ func TestItem_DateTime_DateOnly(t *testing.T) {
 		Due: &Due{Date: "2024-01-15"},
 	}
 
-	dt := item.DateTime()
+	dt, err := item.DateTime()
+	assert.NoError(t, err)
 	assert.Equal(t, 2024, dt.Year())
 	assert.Equal(t, time.January, dt.Month())
 	assert.Equal(t, 15, dt.Day())
@@ -25,7 +26,8 @@ func TestItem_DateTime_DateTimeNoTimezone(t *testing.T) {
 		Due: &Due{Date: "2024-01-15T14:30:00"},
 	}
 
-	dt := item.DateTime()
+	dt, err := item.DateTime()
+	assert.NoError(t, err)
 	assert.Equal(t, 2024, dt.Year())
 	assert.Equal(t, time.January, dt.Month())
 	assert.Equal(t, 15, dt.Day())
@@ -38,7 +40,8 @@ func TestItem_DateTime_DateTimeWithTimezone(t *testing.T) {
 		Due: &Due{Date: "2024-01-15T14:30:00Z"},
 	}
 
-	dt := item.DateTime()
+	dt, err := item.DateTime()
+	assert.NoError(t, err)
 	assert.Equal(t, 2024, dt.Year())
 	assert.Equal(t, time.January, dt.Month())
 	assert.Equal(t, 15, dt.Day())
@@ -50,7 +53,8 @@ func TestItem_DateTime_NilDue(t *testing.T) {
 		Due: nil,
 	}
 
-	dt := item.DateTime()
+	dt, err := item.DateTime()
+	assert.NoError(t, err)
 	assert.True(t, dt.IsZero())
 }
 
@@ -59,7 +63,8 @@ func TestItem_DateTime_WithMicroseconds(t *testing.T) {
 		Due: &Due{Date: "2024-01-15T14:00:00.123456Z"},
 	}
 
-	dt := item.DateTime()
+	dt, err := item.DateTime()
+	assert.NoError(t, err)
 	assert.Equal(t, 2024, dt.Year())
 	assert.Equal(t, time.January, dt.Month())
 	assert.Equal(t, 15, dt.Day())
@@ -353,7 +358,8 @@ func TestCompletedItem_DateTime(t *testing.T) {
 		CompletedData: "2024-01-15T10:30:00Z",
 	}
 
-	dt := item.DateTime()
+	dt, err := item.DateTime()
+	assert.NoError(t, err)
 	assert.Equal(t, 2024, dt.Year())
 	assert.Equal(t, time.January, dt.Month())
 	assert.Equal(t, 15, dt.Day())

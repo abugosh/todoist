@@ -2,6 +2,7 @@ package todoist
 
 import (
 	"context"
+	"fmt"
 	"regexp"
 	"strings"
 	"time"
@@ -45,9 +46,12 @@ type CompletedItem struct {
 	TaskID        string      `json:"task_id"`
 }
 
-func (item CompletedItem) DateTime() time.Time {
-	t, _ := time.Parse(time.RFC3339, item.CompletedData)
-	return t
+func (item CompletedItem) DateTime() (time.Time, error) {
+	t, err := time.Parse(time.RFC3339, item.CompletedData)
+	if err != nil {
+		return time.Time{}, fmt.Errorf("parse completed date %q: %w", item.CompletedData, err)
+	}
+	return t, nil
 }
 
 func (item CompletedItem) GetProjectID() string {
@@ -95,13 +99,13 @@ func (a Items) Less(i, j int) bool { return a[i].ID < a[j].ID }
 
 func (a Items) At(i int) IDCarrier { return a[i] }
 
-func (item Item) DateTime() time.Time {
+func (item Item) DateTime() (time.Time, error) {
 	if item.Due == nil {
-		return time.Time{}
+		return time.Time{}, nil
 	}
 	date := item.Due.Date
 	if date == "" {
-		return time.Time{}
+		return time.Time{}, nil
 	}
 
 	// Detect format based on string characteristics
@@ -119,8 +123,11 @@ func (item Item) DateTime() time.Time {
 		format = RFC3339Date
 	}
 
-	t, _ := time.ParseInLocation(format, date, time.Local)
-	return t
+	t, err := time.ParseInLocation(format, date, time.Local)
+	if err != nil {
+		return time.Time{}, fmt.Errorf("parse due date %q: %w", date, err)
+	}
+	return t, nil
 }
 
 func (item Item) GetProjectID() string {
@@ -133,7 +140,7 @@ func (item Item) GetLabelNames() []string {
 
 // interface for Eval actions
 type AbstractItem interface {
-	DateTime() time.Time
+	DateTime() (time.Time, error)
 	GetProjectID() string
 	GetLabelNames() []string
 }
@@ -224,19 +231,16 @@ func (item *Item) MoveParam(projectId string) interface{} {
 }
 
 func (item Item) LabelsString(store *Store) string {
-	var b strings.Builder
-	labelIDs := []string{}
+	var labels []string
 	for _, labelName := range item.LabelNames {
-		labelIDs = append(labelIDs, store.Labels.GetIDByName(labelName))
-	}
-	for i, labelId := range labelIDs {
-		label := store.FindLabel(labelId)
-		b.WriteString("@" + label.Name)
-		if i < len(labelIDs)-1 {
-			b.WriteString(",")
+		labelID := store.Labels.GetIDByName(labelName)
+		label := store.FindLabel(labelID)
+		if label == nil {
+			continue // Skip missing labels
 		}
+		labels = append(labels, "@"+label.Name)
 	}
-	return b.String()
+	return strings.Join(labels, ",")
 }
 
 func (c *Client) AddItem(ctx context.Context, item Item) error {

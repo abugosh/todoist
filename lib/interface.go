@@ -45,20 +45,26 @@ func (carrier HaveParentID) GetParentID() (string, error) {
 }
 
 func SearchProjectParents(store *Store, project *Project) []*Project {
-	if project.ParentID == nil {
+	if project == nil || project.ParentID == nil {
 		return []*Project{}
 	}
 
 	parentProject := store.FindProject(*project.ParentID)
+	if parentProject == nil {
+		return []*Project{}
+	}
 	return append(SearchProjectParents(store, parentProject), parentProject)
 }
 
 func SearchItemParents(store *Store, item *Item) []*Item {
-	if item.ParentID == nil {
+	if item == nil || item.ParentID == nil {
 		return []*Item{}
 	}
 
 	parentItem := store.FindItem(*item.ParentID)
+	if parentItem == nil {
+		return []*Item{}
+	}
 	return append(SearchItemParents(store, parentItem), parentItem)
 }
 

@@ -43,7 +43,11 @@ func Eval(e Expression, item todoist.AbstractItem, projects todoist.Projects, la
 		}
 	case DateExpr:
 		e := e.(DateExpr)
-		return EvalDate(e, item.DateTime()), err
+		dt, err := item.DateTime()
+		if err != nil {
+			return false, err
+		}
+		return EvalDate(e, dt), nil
 	case NotOpExpr:
 		e := e.(NotOpExpr)
 		r, err := Eval(e.expr, item, projects, labels)

@@ -45,9 +45,10 @@ func CompletedList(c *cli.Context) error {
 		if !result {
 			continue
 		}
+		dt, _ := item.DateTime() // Ignore error for display
 		writer.Write([]string{
 			IdFormat(item),
-			CompletedDateFormat(item.DateTime()),
+			CompletedDateFormat(dt),
 			ProjectFormat(item.ProjectID, client.Store, projectColorHash, c),
 			ContentFormat(item),
 		})

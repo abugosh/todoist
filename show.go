@@ -25,13 +25,14 @@ func Show(c *cli.Context) error {
 	}
 	projectColorHash := GenerateColorHash(projectIds, colorList)
 
+	dt, _ := item.DateTime() // Ignore error for display
 	records := [][]string{
 		[]string{"ID", IdFormat(item)},
 		[]string{"Content", ContentFormat(item)},
 		[]string{"Project", ProjectFormat(item.ProjectID, client.Store, projectColorHash, c)},
 		[]string{"Labels", item.LabelsString(client.Store)},
 		[]string{"Priority", PriorityFormat(item.Priority)},
-		[]string{"DueDate", DueDateFormat(item.DateTime(), item.AllDay)},
+		[]string{"DueDate", DueDateFormat(dt, item.AllDay)},
 		[]string{"URL", strings.Join(todoist.GetContentURL(item), ",")},
 	}
 	defer writer.Flush()

@@ -63,10 +63,11 @@ func List(c *cli.Context) error {
 		if !r || item.Checked {
 			return
 		}
+		dt, _ := item.DateTime() // Ignore error for display
 		itemList = append(itemList, []string{
 			IdFormat(item),
 			PriorityFormat(item.Priority),
-			DueDateFormat(item.DateTime(), item.AllDay),
+			DueDateFormat(dt, item.AllDay),
 			ProjectFormat(item.ProjectID, client.Store, projectColorHash, c) +
 				SectionFormat(item.SectionID, client.Store, c),
 			item.LabelsString(client.Store),
