@@ -54,6 +54,19 @@ func TestItem_DateTime_NilDue(t *testing.T) {
 	assert.True(t, dt.IsZero())
 }
 
+func TestItem_DateTime_WithMicroseconds(t *testing.T) {
+	item := Item{
+		Due: &Due{Date: "2024-01-15T14:00:00.123456Z"},
+	}
+
+	dt := item.DateTime()
+	assert.Equal(t, 2024, dt.Year())
+	assert.Equal(t, time.January, dt.Month())
+	assert.Equal(t, 15, dt.Day())
+	assert.Equal(t, 14, dt.Hour())
+	assert.Equal(t, 0, dt.Minute())
+}
+
 func TestItem_GetProjectID(t *testing.T) {
 	item := makeItem("item1", "Test", "proj123")
 	assert.Equal(t, "proj123", item.GetProjectID())

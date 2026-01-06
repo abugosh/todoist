@@ -43,8 +43,7 @@ func TestClient_Sync_Success(t *testing.T) {
 	}))
 	defer server.Close()
 
-	client := NewClient(&Config{AccessToken: "test_token"})
-	client.BaseURL = server.URL
+	client := NewClient(&Config{AccessToken: "test_token"}, WithBaseURL(server.URL))
 
 	err := client.Sync(context.Background())
 
@@ -64,8 +63,7 @@ func TestClient_Sync_ConstructsTree(t *testing.T) {
 	}))
 	defer server.Close()
 
-	client := NewClient(&Config{AccessToken: "test_token"})
-	client.BaseURL = server.URL
+	client := NewClient(&Config{AccessToken: "test_token"}, WithBaseURL(server.URL))
 
 	err := client.Sync(context.Background())
 
@@ -88,8 +86,7 @@ func TestClient_Sync_ErrorResponse(t *testing.T) {
 	}))
 	defer server.Close()
 
-	client := NewClient(&Config{AccessToken: "bad_token"})
-	client.BaseURL = server.URL
+	client := NewClient(&Config{AccessToken: "bad_token"}, WithBaseURL(server.URL))
 
 	err := client.Sync(context.Background())
 
@@ -120,8 +117,7 @@ func TestClient_ExecCommands_Success(t *testing.T) {
 	}))
 	defer server.Close()
 
-	client := NewClient(&Config{AccessToken: "test_token"})
-	client.BaseURL = server.URL
+	client := NewClient(&Config{AccessToken: "test_token"}, WithBaseURL(server.URL))
 
 	commands := Commands{
 		NewCommand("item_add", map[string]interface{}{"content": "Test task"}),
@@ -147,8 +143,7 @@ func TestClient_ExecCommands_BatchMultiple(t *testing.T) {
 	}))
 	defer server.Close()
 
-	client := NewClient(&Config{AccessToken: "test_token"})
-	client.BaseURL = server.URL
+	client := NewClient(&Config{AccessToken: "test_token"}, WithBaseURL(server.URL))
 
 	commands := Commands{
 		NewCommand("item_add", map[string]interface{}{"content": "Task 1"}),
@@ -167,8 +162,7 @@ func TestClient_ExecCommands_ErrorResponse(t *testing.T) {
 	}))
 	defer server.Close()
 
-	client := NewClient(&Config{AccessToken: "test_token"})
-	client.BaseURL = server.URL
+	client := NewClient(&Config{AccessToken: "test_token"}, WithBaseURL(server.URL))
 
 	commands := Commands{
 		NewCommand("invalid_command", map[string]interface{}{}),
@@ -192,8 +186,7 @@ func TestClient_QuickCommand_Success(t *testing.T) {
 	}))
 	defer server.Close()
 
-	client := NewClient(&Config{AccessToken: "test_token"})
-	client.BaseURL = server.URL
+	client := NewClient(&Config{AccessToken: "test_token"}, WithBaseURL(server.URL))
 
 	err := client.QuickCommand(context.Background(), "Buy milk tomorrow @Shopping")
 	assert.NoError(t, err)
@@ -290,8 +283,7 @@ func TestClient_AddItem(t *testing.T) {
 	}))
 	defer server.Close()
 
-	client := NewClient(&Config{AccessToken: "test_token"})
-	client.BaseURL = server.URL
+	client := NewClient(&Config{AccessToken: "test_token"}, WithBaseURL(server.URL))
 
 	item := Item{
 		BaseItem: BaseItem{
@@ -324,8 +316,7 @@ func TestClient_CloseItem_Single(t *testing.T) {
 	}))
 	defer server.Close()
 
-	client := NewClient(&Config{AccessToken: "test_token"})
-	client.BaseURL = server.URL
+	client := NewClient(&Config{AccessToken: "test_token"}, WithBaseURL(server.URL))
 
 	err := client.CloseItem(context.Background(), []string{"item123"})
 	assert.NoError(t, err)
@@ -351,8 +342,7 @@ func TestClient_CloseItem_Multiple(t *testing.T) {
 	}))
 	defer server.Close()
 
-	client := NewClient(&Config{AccessToken: "test_token"})
-	client.BaseURL = server.URL
+	client := NewClient(&Config{AccessToken: "test_token"}, WithBaseURL(server.URL))
 
 	err := client.CloseItem(context.Background(), []string{"item1", "item2", "item3"})
 	assert.NoError(t, err)
@@ -375,8 +365,7 @@ func TestClient_DeleteItem(t *testing.T) {
 	}))
 	defer server.Close()
 
-	client := NewClient(&Config{AccessToken: "test_token"})
-	client.BaseURL = server.URL
+	client := NewClient(&Config{AccessToken: "test_token"}, WithBaseURL(server.URL))
 
 	err := client.DeleteItem(context.Background(), []string{"item123"})
 	assert.NoError(t, err)
@@ -403,8 +392,7 @@ func TestClient_MoveItem(t *testing.T) {
 	}))
 	defer server.Close()
 
-	client := NewClient(&Config{AccessToken: "test_token"})
-	client.BaseURL = server.URL
+	client := NewClient(&Config{AccessToken: "test_token"}, WithBaseURL(server.URL))
 
 	item := &Item{
 		BaseItem: BaseItem{
@@ -437,8 +425,7 @@ func TestClient_AddProject(t *testing.T) {
 	}))
 	defer server.Close()
 
-	client := NewClient(&Config{AccessToken: "test_token"})
-	client.BaseURL = server.URL
+	client := NewClient(&Config{AccessToken: "test_token"}, WithBaseURL(server.URL))
 
 	project := Project{
 		Name:  "New Project",

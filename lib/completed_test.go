@@ -23,8 +23,7 @@ func TestClient_CompletedAll_Success(t *testing.T) {
 	}))
 	defer server.Close()
 
-	client := NewClient(&Config{AccessToken: "test_token"})
-	client.BaseURL = server.URL
+	client := NewClient(&Config{AccessToken: "test_token"}, WithBaseURL(server.URL))
 
 	var completed Completed
 	err := client.CompletedAll(context.Background(), &completed)
@@ -42,8 +41,7 @@ func TestClient_CompletedAll_EmptyResponse(t *testing.T) {
 	}))
 	defer server.Close()
 
-	client := NewClient(&Config{AccessToken: "test_token"})
-	client.BaseURL = server.URL
+	client := NewClient(&Config{AccessToken: "test_token"}, WithBaseURL(server.URL))
 
 	var completed Completed
 	err := client.CompletedAll(context.Background(), &completed)
@@ -59,8 +57,7 @@ func TestClient_CompletedAll_ErrorResponse(t *testing.T) {
 	}))
 	defer server.Close()
 
-	client := NewClient(&Config{AccessToken: "bad_token"})
-	client.BaseURL = server.URL
+	client := NewClient(&Config{AccessToken: "bad_token"}, WithBaseURL(server.URL))
 
 	var completed Completed
 	err := client.CompletedAll(context.Background(), &completed)

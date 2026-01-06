@@ -71,7 +71,7 @@ type Item struct {
 	AssignedByUID  string      `json:"assigned_by_uid"`
 	Checked        bool        `json:"checked"`
 	Collapsed      bool        `json:"collapsed"`
-	DateAdded      string      `json:"added_at"`
+	AddedAt        string      `json:"added_at"`
 	DateLang       string      `json:"date_lang"`
 	DateString     string      `json:"date_string"`
 	DayOrder       int         `json:"day_order"`
@@ -96,28 +96,30 @@ func (a Items) Less(i, j int) bool { return a[i].ID < a[j].ID }
 func (a Items) At(i int) IDCarrier { return a[i] }
 
 func (item Item) DateTime() time.Time {
-	var date string
-
 	if item.Due == nil {
-		date = ""
-	} else {
-		date = item.Due.Date
+		return time.Time{}
 	}
-	// Try various date formats in order of specificity
-	// API v1 may return microseconds: 2024-01-15T14:00:00.000000Z
-	t, err := time.ParseInLocation(RFC3339DateTimeWithMicroseconds, date, time.Local)
-	if err != nil {
-		t, err = time.ParseInLocation(RFC3339DateTimeWithMicrosecondsUTC, date, time.Local)
+	date := item.Due.Date
+	if date == "" {
+		return time.Time{}
 	}
-	if err != nil {
-		t, err = time.ParseInLocation(RFC3339DateTimeWithTimeZone, date, time.Local)
+
+	// Detect format based on string characteristics
+	var format string
+	switch {
+	case strings.Contains(date, ".") && strings.HasSuffix(date, "Z"):
+		format = RFC3339DateTimeWithMicrosecondsUTC
+	case strings.Contains(date, "."):
+		format = RFC3339DateTimeWithMicroseconds
+	case strings.Contains(date, "T") && (strings.Contains(date, "Z") || strings.Contains(date, "+") || strings.LastIndex(date, "-") > 7):
+		format = RFC3339DateTimeWithTimeZone
+	case strings.Contains(date, "T"):
+		format = RFC3339DateTime
+	default:
+		format = RFC3339Date
 	}
-	if err != nil {
-		t, err = time.ParseInLocation(RFC3339DateTime, date, time.Local)
-	}
-	if err != nil {
-		t, _ = time.ParseInLocation(RFC3339Date, date, time.Local)
-	}
+
+	t, _ := time.ParseInLocation(format, date, time.Local)
 	return t
 }
 

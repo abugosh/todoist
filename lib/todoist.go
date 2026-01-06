@@ -23,14 +23,26 @@ type Client struct {
 	http.Client
 	config  *Config
 	Store   *Store
-	BaseURL string // Override for testing; if empty, uses Server constant
+	baseURL string
 }
 
-func NewClient(config *Config) *Client {
-	return &Client{
+type ClientOption func(*Client)
+
+func WithBaseURL(url string) ClientOption {
+	return func(c *Client) {
+		c.baseURL = url
+	}
+}
+
+func NewClient(config *Config, opts ...ClientOption) *Client {
+	c := &Client{
 		Client: *http.DefaultClient,
 		config: config,
 	}
+	for _, opt := range opts {
+		opt(c)
+	}
+	return c
 }
 
 func (c *Client) Log(format string, v ...interface{}) {
@@ -42,8 +54,8 @@ func (c *Client) Log(format string, v ...interface{}) {
 func (c *Client) doApi(ctx context.Context, method string, uri string, params url.Values, res interface{}) error {
 	c.Log("doAPi: called")
 	baseURL := Server
-	if c.BaseURL != "" {
-		baseURL = c.BaseURL
+	if c.baseURL != "" {
+		baseURL = c.baseURL
 	}
 	u, err := url.Parse(baseURL)
 	if err != nil {
