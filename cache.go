@@ -4,7 +4,6 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	"io/ioutil"
 	"os"
 	"time"
 
@@ -33,7 +32,7 @@ func LoadCache(filename string, s *todoist.Store) error {
 
 func ReadCache(filename string, s *todoist.Store) error {
 	// Attempt to read the file
-	jsonString, err := ioutil.ReadFile(filename)
+	jsonString, err := os.ReadFile(filename)
 	if err != nil {
 		if os.IsNotExist(err) {
 			return fmt.Errorf("%w: file does not exist", ErrCacheReadError)
@@ -90,7 +89,7 @@ func WriteCache(filename string, s *todoist.Store) error {
 	if err != nil {
 		return err
 	}
-	err2 := ioutil.WriteFile(filename, buf, os.ModePerm)
+	err2 := os.WriteFile(filename, buf, os.ModePerm)
 	if err2 != nil {
 		return fmt.Errorf("couldn't write to cache file %s: %w", filename, err2)
 	}

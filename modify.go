@@ -15,25 +15,14 @@ func Modify(c *cli.Context) error {
 		return CommandFailed
 	}
 
-	var err error
-	item_id, err := client.CompleteItemIDByPrefix(c.Args().First())
-	if err != nil {
-		return err
-	}
+	item_id := client.CompleteItemIDByPrefix(c.Args().First())
 	item := client.Store.FindItem(item_id)
 	if item == nil {
 		return IdNotFound
 	}
 	item.Content = c.String("content")
 	item.Priority = priorityMapping[c.Int("priority")]
-	item.LabelNames = func(str string) []string {
-		stringNames := strings.Split(str, ",")
-		names := []string{}
-		for _, stringName := range stringNames {
-			names = append(names, stringName)
-		}
-		return names
-	}(c.String("label-names"))
+	item.LabelNames = strings.Split(c.String("label-names"), ",")
 
 	item.Due = &todoist.Due{String: c.String("date")}
 

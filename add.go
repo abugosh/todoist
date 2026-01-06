@@ -41,24 +41,14 @@ func Add(c *cli.Context) error {
 
 	parentID := c.String("parent")
 	if parentID != "" {
-		resolvedParentID, err := client.CompleteItemIDByPrefix(parentID)
-		if err != nil {
-			return err
-		}
+		resolvedParentID := client.CompleteItemIDByPrefix(parentID)
 		if client.Store.FindItem(resolvedParentID) == nil {
 			return fmt.Errorf("parent task '%s' not found", parentID)
 		}
 		item.ParentID = &resolvedParentID
 	}
 
-	item.LabelNames = func(str string) []string {
-		stringNames := strings.Split(str, ",")
-		names := []string{}
-		for _, stringName := range stringNames {
-			names = append(names, stringName)
-		}
-		return names
-	}(c.String("label-names"))
+	item.LabelNames = strings.Split(c.String("label-names"), ",")
 
 	item.Due = &todoist.Due{String: c.String("date")}
 

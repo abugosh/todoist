@@ -8,7 +8,6 @@ import (
 
 	"encoding/csv"
 	"encoding/json"
-	"io/ioutil"
 	"path/filepath"
 
 	"github.com/fatih/color"
@@ -178,7 +177,7 @@ func main() {
 				if err != nil {
 					panic(fmt.Errorf("Fatal error config file: %s \n", err))
 				}
-				err = ioutil.WriteFile(configFile, buf, 0600)
+				err = os.WriteFile(configFile, buf, 0600)
 				if err != nil {
 					panic(fmt.Errorf("Fatal error config file: %s \n", err))
 				}

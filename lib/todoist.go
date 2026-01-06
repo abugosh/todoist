@@ -134,21 +134,19 @@ func (c *Client) Sync(ctx context.Context) error {
 	return nil
 }
 
-func (c *Client) CompleteItemIDByPrefix(prefix string) (id string, err error) {
-	var matchid string = ""
+func (c *Client) CompleteItemIDByPrefix(prefix string) string {
+	var matchid string
 	for _, cmpid := range c.Store.Items {
 		if strings.HasPrefix(cmpid.GetID(), prefix) {
 			if matchid != "" {
-				// Ambiguous prefix, return converted input instead
-				return prefix, nil
-			} else {
-				matchid = cmpid.GetID()
+				// Ambiguous prefix, return input as-is
+				return prefix
 			}
+			matchid = cmpid.GetID()
 		}
 	}
 	if matchid != "" {
-		return matchid, nil
-	} else {
-		return prefix, nil
+		return matchid
 	}
+	return prefix
 }
