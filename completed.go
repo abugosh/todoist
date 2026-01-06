@@ -2,6 +2,8 @@ package main
 
 import (
 	"context"
+	"fmt"
+	"os"
 	"time"
 
 	todoist "github.com/sachaos/todoist/lib"
@@ -54,7 +56,10 @@ func CompletedList(c *cli.Context) error {
 		if !result {
 			continue
 		}
-		dt, _ := item.DateTime() // Ignore error for display
+		dt, dtErr := item.DateTime()
+		if dtErr != nil {
+			fmt.Fprintf(os.Stderr, "warning: item %s: %v\n", item.TaskID, dtErr)
+		}
 		writer.Write([]string{
 			IdFormat(item),
 			CompletedDateFormat(dt),

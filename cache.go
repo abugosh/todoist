@@ -68,9 +68,18 @@ func validateCache(s *todoist.Store) error {
 		return fmt.Errorf("%w: missing sync token", ErrCacheValidationError)
 	}
 
-	// Projects slice should exist (even if empty - Todoist always has Inbox)
+	// All collection slices must be initialized to avoid NPEs during iteration
 	if s.Projects == nil {
 		return fmt.Errorf("%w: projects not initialized", ErrCacheValidationError)
+	}
+	if s.Items == nil {
+		return fmt.Errorf("%w: items not initialized", ErrCacheValidationError)
+	}
+	if s.Labels == nil {
+		return fmt.Errorf("%w: labels not initialized", ErrCacheValidationError)
+	}
+	if s.Sections == nil {
+		return fmt.Errorf("%w: sections not initialized", ErrCacheValidationError)
 	}
 
 	return nil

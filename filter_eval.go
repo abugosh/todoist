@@ -15,10 +15,13 @@ func Eval(e Expression, item todoist.AbstractItem, projects todoist.Projects, la
 	switch e.(type) {
 	case BoolInfixOpExpr:
 		e := e.(BoolInfixOpExpr)
-		lr, err := Eval(e.left, item, projects, labels)
-		rr, err := Eval(e.right, item, projects, labels)
-		if err != nil {
-			return false, nil
+		lr, lErr := Eval(e.left, item, projects, labels)
+		if lErr != nil {
+			return false, lErr
+		}
+		rr, rErr := Eval(e.right, item, projects, labels)
+		if rErr != nil {
+			return false, rErr
 		}
 		switch e.operator {
 		case '&':

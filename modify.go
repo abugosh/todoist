@@ -15,7 +15,10 @@ func Modify(c *cli.Context) error {
 		return CommandFailed
 	}
 
-	item_id := client.CompleteItemIDByPrefix(c.Args().First())
+	item_id, err := client.CompleteItemIDByPrefix(c.Args().First())
+	if err != nil {
+		return err
+	}
 	item := client.Store.FindItem(item_id)
 	if item == nil {
 		return IdNotFound

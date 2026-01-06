@@ -202,7 +202,8 @@ func TestClient_CompleteItemIDByPrefix_UniqueMatch(t *testing.T) {
 		},
 	}
 
-	id := client.CompleteItemIDByPrefix("abc")
+	id, err := client.CompleteItemIDByPrefix("abc")
+	assert.NoError(t, err)
 	assert.Equal(t, "abc123", id)
 }
 
@@ -217,7 +218,9 @@ func TestClient_CompleteItemIDByPrefix_AmbiguousMatch(t *testing.T) {
 	}
 
 	// "abc" matches both abc123 and abc456
-	id := client.CompleteItemIDByPrefix("abc")
+	id, err := client.CompleteItemIDByPrefix("abc")
+	assert.Error(t, err)
+	assert.Contains(t, err.Error(), "ambiguous")
 	assert.Equal(t, "abc", id) // Returns original prefix when ambiguous
 }
 
@@ -229,7 +232,8 @@ func TestClient_CompleteItemIDByPrefix_NoMatch(t *testing.T) {
 		},
 	}
 
-	id := client.CompleteItemIDByPrefix("xyz")
+	id, err := client.CompleteItemIDByPrefix("xyz")
+	assert.NoError(t, err)
 	assert.Equal(t, "xyz", id) // Returns original prefix when no match
 }
 
@@ -242,9 +246,10 @@ func TestClient_CompleteItemIDByPrefix_ExactMatch(t *testing.T) {
 		},
 	}
 
-	// "abc" should match "abc" exactly, even though "abcd" also starts with "abc"
-	id := client.CompleteItemIDByPrefix("abc")
-	assert.Equal(t, "abc", id) // Ambiguous, returns original
+	// "abc" matches both "abc" and "abcd" (both start with "abc")
+	id, err := client.CompleteItemIDByPrefix("abc")
+	assert.Error(t, err) // Ambiguous
+	assert.Equal(t, "abc", id)
 }
 
 func TestClient_CompleteItemIDByPrefix_EmptyStore(t *testing.T) {
@@ -253,7 +258,8 @@ func TestClient_CompleteItemIDByPrefix_EmptyStore(t *testing.T) {
 		Items: Items{},
 	}
 
-	id := client.CompleteItemIDByPrefix("abc")
+	id, err := client.CompleteItemIDByPrefix("abc")
+	assert.NoError(t, err)
 	assert.Equal(t, "abc", id)
 }
 

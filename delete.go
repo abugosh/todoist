@@ -11,7 +11,10 @@ func Delete(c *cli.Context) error {
 
 	item_ids := []string{}
 	for _, arg := range c.Args().Slice() {
-		item_id := client.CompleteItemIDByPrefix(arg)
+		item_id, err := client.CompleteItemIDByPrefix(arg)
+		if err != nil {
+			return err
+		}
 		item_ids = append(item_ids, item_id)
 	}
 

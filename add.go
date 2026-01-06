@@ -41,7 +41,10 @@ func Add(c *cli.Context) error {
 
 	parentID := c.String("parent")
 	if parentID != "" {
-		resolvedParentID := client.CompleteItemIDByPrefix(parentID)
+		resolvedParentID, err := client.CompleteItemIDByPrefix(parentID)
+		if err != nil {
+			return err
+		}
 		if client.Store.FindItem(resolvedParentID) == nil {
 			return fmt.Errorf("parent task '%s' not found", parentID)
 		}

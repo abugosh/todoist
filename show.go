@@ -1,6 +1,8 @@
 package main
 
 import (
+	"fmt"
+	"os"
 	"strings"
 
 	"github.com/pkg/browser"
@@ -25,7 +27,10 @@ func Show(c *cli.Context) error {
 	}
 	projectColorHash := GenerateColorHash(projectIds, colorList)
 
-	dt, _ := item.DateTime() // Ignore error for display
+	dt, dtErr := item.DateTime()
+	if dtErr != nil {
+		fmt.Fprintf(os.Stderr, "warning: item %s: %v\n", item.ID, dtErr)
+	}
 	records := [][]string{
 		[]string{"ID", IdFormat(item)},
 		[]string{"Content", ContentFormat(item)},

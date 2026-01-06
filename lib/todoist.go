@@ -3,6 +3,7 @@ package todoist
 import (
 	"context"
 	"encoding/json"
+	"fmt"
 	"io"
 	"log"
 	"net/http"
@@ -134,19 +135,20 @@ func (c *Client) Sync(ctx context.Context) error {
 	return nil
 }
 
-func (c *Client) CompleteItemIDByPrefix(prefix string) string {
+func (c *Client) CompleteItemIDByPrefix(prefix string) (string, error) {
 	var matchid string
 	for _, cmpid := range c.Store.Items {
 		if strings.HasPrefix(cmpid.GetID(), prefix) {
 			if matchid != "" {
-				// Ambiguous prefix, return input as-is
-				return prefix
+				// Ambiguous prefix
+				return prefix, fmt.Errorf("ambiguous item ID prefix %q", prefix)
 			}
 			matchid = cmpid.GetID()
 		}
 	}
 	if matchid != "" {
-		return matchid
+		return matchid, nil
 	}
-	return prefix
+	// No match found, return as-is (might be a full ID)
+	return prefix, nil
 }

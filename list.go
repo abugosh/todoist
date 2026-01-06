@@ -63,7 +63,10 @@ func List(c *cli.Context) error {
 		if !r || item.Checked {
 			return
 		}
-		dt, _ := item.DateTime() // Ignore error for display
+		dt, dtErr := item.DateTime()
+		if dtErr != nil {
+			fmt.Fprintf(os.Stderr, "warning: item %s: %v\n", item.ID, dtErr)
+		}
 		itemList = append(itemList, []string{
 			IdFormat(item),
 			PriorityFormat(item.Priority),

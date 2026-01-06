@@ -88,12 +88,14 @@ func TestReadCache_Success(t *testing.T) {
 	tmpDir := t.TempDir()
 	cacheFile := filepath.Join(tmpDir, "cache.json")
 
-	// Create a valid cache
+	// Create a valid cache with all required fields
 	store := &todoist.Store{
 		CacheVersion: todoist.CacheVersion,
 		SyncToken:    "test_sync_token",
 		Projects:     todoist.Projects{},
 		Items:        todoist.Items{},
+		Labels:       todoist.Labels{},
+		Sections:     todoist.Sections{},
 	}
 	data, err := json.Marshal(store)
 	assert.NoError(t, err)
@@ -159,6 +161,9 @@ func TestValidateCache_ValidStore(t *testing.T) {
 	store := &todoist.Store{
 		SyncToken: "valid_token",
 		Projects:  todoist.Projects{},
+		Items:     todoist.Items{},
+		Labels:    todoist.Labels{},
+		Sections:  todoist.Sections{},
 	}
 
 	err := validateCache(store)
