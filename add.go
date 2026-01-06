@@ -35,8 +35,20 @@ func Add(c *cli.Context) error {
 			return fmt.Errorf("Did not find a project named '%v'", projectName)
 		}
 		item.ProjectID = projectId
-	} else {
-		item.ProjectID = c.String("project-id")
+	} else if projectID := c.String("project-id"); projectID != "" && projectID != "0" {
+		item.ProjectID = projectID
+	}
+
+	parentID := c.String("parent")
+	if parentID != "" {
+		resolvedParentID, err := client.CompleteItemIDByPrefix(parentID)
+		if err != nil {
+			return err
+		}
+		if client.Store.FindItem(resolvedParentID) == nil {
+			return fmt.Errorf("parent task '%s' not found", parentID)
+		}
+		item.ParentID = &resolvedParentID
 	}
 
 	item.LabelNames = func(str string) []string {

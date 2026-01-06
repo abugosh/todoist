@@ -181,6 +181,9 @@ func (item Item) AddParam() interface{} {
 		param["due"] = item.Due
 	}
 	param["auto_reminder"] = item.AutoReminder
+	if item.ParentID != nil {
+		param["parent_id"] = *item.ParentID
+	}
 
 	return param
 }

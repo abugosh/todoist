@@ -97,6 +97,10 @@ func main() {
 		Aliases: []string{"r"},
 		Usage:   "set reminder (only premium users)",
 	}
+	parentFlag := cli.StringFlag{
+		Name:  "parent",
+		Usage: "parent task id (or prefix)",
+	}
 
 	app.Flags = []cli.Flag{
 		&cli.BoolFlag{
@@ -268,6 +272,7 @@ func main() {
 				&projectNameFlag,
 				&dateFlag,
 				&reminderFlg,
+				&parentFlag,
 			},
 			ArgsUsage: "<Item content>",
 		},
