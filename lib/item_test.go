@@ -72,6 +72,49 @@ func TestItem_DateTime_WithMicroseconds(t *testing.T) {
 	assert.Equal(t, 0, dt.Minute())
 }
 
+func TestItem_DateTime_WithPositiveOffset(t *testing.T) {
+	item := Item{
+		Due: &Due{Date: "2024-01-15T10:30:00+05:30"},
+	}
+
+	dt, err := item.DateTime()
+	assert.NoError(t, err)
+	assert.Equal(t, 2024, dt.Year())
+	assert.Equal(t, time.January, dt.Month())
+	assert.Equal(t, 15, dt.Day())
+	// Time is parsed in the specified timezone offset
+	assert.Equal(t, 10, dt.Hour())
+	assert.Equal(t, 30, dt.Minute())
+}
+
+func TestItem_DateTime_WithNegativeOffset(t *testing.T) {
+	item := Item{
+		Due: &Due{Date: "2024-01-15T10:30:00-08:00"},
+	}
+
+	dt, err := item.DateTime()
+	assert.NoError(t, err)
+	assert.Equal(t, 2024, dt.Year())
+	assert.Equal(t, time.January, dt.Month())
+	assert.Equal(t, 15, dt.Day())
+	assert.Equal(t, 10, dt.Hour())
+	assert.Equal(t, 30, dt.Minute())
+}
+
+func TestItem_DateTime_WithZeroOffset(t *testing.T) {
+	item := Item{
+		Due: &Due{Date: "2024-01-15T10:30:00+00:00"},
+	}
+
+	dt, err := item.DateTime()
+	assert.NoError(t, err)
+	assert.Equal(t, 2024, dt.Year())
+	assert.Equal(t, time.January, dt.Month())
+	assert.Equal(t, 15, dt.Day())
+	assert.Equal(t, 10, dt.Hour())
+	assert.Equal(t, 30, dt.Minute())
+}
+
 func TestItem_GetProjectID(t *testing.T) {
 	item := makeItem("item1", "Test", "proj123")
 	assert.Equal(t, "proj123", item.GetProjectID())
